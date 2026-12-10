@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Última Voluntad | Tu Fiesta de Despedida VIP</title>
+    <!-- Tailwind CSS para estilos modernos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative para toques góticos/solemnes e Inter para legibilidad -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        gothic: ['"Cinzel Decorative"', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#0b090e',
+                        velvet: '#171221',
+                        gold: '#d4af37',
+                        goldLight: '#f3e5ab',
+                        crimson: '#9b1c31',
+                        neonPurple: '#a855f7'
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'stamp': 'stamp 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards',
+                        'fadeIn': 'fadeIn 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        stamp: {
+                            '0%': { opacity: '0', transform: 'scale(2.5) rotate(-25deg)' },
+                            '70%': { opacity: '1', transform: 'scale(0.95) rotate(-12deg)' },
+                            '100%': { opacity: '1', transform: 'scale(1) rotate(-12deg)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(12px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para slider, fondo festivo-gótico y modo impresión */
+        body {
+            background-color: #0b090e;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 40%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Personalización del input range (Nivel de drama) */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #10b981 0%, #d4af37 50%, #e11d48 100%);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -7px;
+            background-color: #ffffff;
+            border: 3px solid #d4af37;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.8);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Borde ornamental para el certificado */
+        .diploma-border {
+            background: linear-gradient(145deg, #181322 0%, #0e0b14 100%);
+            border: 2px solid #d4af37;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.15), inset 0 0 20px rgba(212, 175, 55, 0.08);
+            position: relative;
+        }
+        .diploma-border::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px dashed rgba(212, 175, 55, 0.45);
+            border-radius: 0.75rem;
+            pointer-events: none;
+        }
+
+        /* Estilos exclusivos para cuando el usuario pulse "Imprimir / Guardar PDF" */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #111111 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #result-screen {
+                display: block !important;
+                padding: 0 !important;
+                margin: 0 auto !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            .diploma-border {
+                background: #fffdf7 !important;
+                color: #1a1a1a !important;
+                border: 4px double #b8860b !important;
+                box-shadow: none !important;
+                page-break-inside: avoid;
+            }
+            .diploma-border::before {
+                border-color: #b8860b !important;
+            }
+            .print-text-dark {
+                color: #1a1a1a !important;
+            }
+            .print-text-gold {
+                color: #8b6508 !important;
+            }
+            .print-card-bg {
+                background: #f8f4e6 !important;
+                border: 1px solid #d4af37 !important;
+                color: #1a1a1a !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-100 flex flex-col justify-between antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- Notificación Toast flotante (reemplazo elegante de alert) -->
+    <div id="toast" class="fixed top-5 right-5 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-velvet border border-gold/60 text-goldLight px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+            <span id="toast-icon" class="text-xl">✨</span>
+            <span id="toast-msg" class="text-sm font-medium">Mensaje</span>
+        </div>
+    </div>
+
+    <!-- Cabecera discreta -->
+    <header class="w-full max-w-4xl mx-auto px-4 pt-6 pb-2 flex justify-between items-center no-print">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="resetApp()">
+            <span class="text-2xl">⚱️</span>
+            <span class="font-gothic text-gold font-bold tracking-wider text-sm sm:text-base">LA ÚLTIMA VOLUNTAD</span>
+        </div>
+        <span class="text-xs px-3 py-1 rounded-full bg-velvet border border-purple-500/30 text-purple-300">
+            Edición VIP Póstuma
+        </span>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="flex-grow flex items-center justify-center px-4 py-6 w-full">
+
+        <!-- 1. PANTALLA DE BIENVENIDA -->
+        <section id="welcome-screen" class="w-full max-w-2xl text-center animate-fadeIn">
+            <div class="bg-velvet/90 backdrop-blur-md border border-gold/30 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+                <!-- Decoración sutil -->
+                <div class="absolute -top-12 -right-12 w-40 h-40 bg-purple-600/10 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-12 -left-12 w-40 h-40 bg-gold/10 rounded-full blur-2xl"></div>
+
+                <div class="inline-block text-5xl sm:text-6xl mb-6 animate-float">🥂⚰️</div>
+                
+                <h1 class="font-gothic text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-goldLight via-gold to-amber-500 mb-4 leading-tight">
+                    La Última Voluntad
+                </h1>
+                
+                <p class="text-lg sm:text-xl font-semibold text-purple-200 mb-4">
+                    Tu Fiesta de Despedida, a tu manera.
+                </p>
+                
+                <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
+                    Porque encargarle tu funeral a tu cuñado es un riesgo innecesario. Diseña cada detalle de tu gran salida antes de que sea tarde: desde la música hasta quién hereda tu cuenta de Netflix.
+                </p>
+
+                <button onclick="startQuiz()" class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 text-base sm:text-lg font-bold text-obsidian bg-gradient-to-r from-goldLight via-gold to-amber-400 rounded-2xl shadow-lg shadow-gold/25 hover:shadow-gold/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 cursor-pointer">
+                    <span>Planificar mi despedida</span>
+                    <span class="group-hover:translate-x-1 transition-transform">➔</span>
+                </button>
+
+                <div class="mt-6 flex items-center justify-center gap-6 text-xs text-slate-400">
+                    <span>⏱️ 1 minuto</span>
+                    <span>•</span>
+                    <span>📜 Certificado oficial</span>
+                    <span>•</span>
+                    <span>💀 100% libre de drama</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CUESTIONARIO INTERACTIVO PASO A PASO -->
+        <section id="quiz-screen" class="hidden w-full max-w-2xl">
+            <!-- Barra de progreso -->
+            <div class="mb-6">
+                <div class="flex justify-between text-xs font-medium text-slate-400 mb-2">
+                    <span id="step-indicator">Paso 1 de 7</span>
+                    <span id="progress-percent">14% completado</span>
+                </div>
+                <div class="w-full h-2.5 bg-velvet rounded-full overflow-hidden border border-slate-800">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-purple-500 via-gold to-amber-400 transition-all duration-500 rounded-full" style="width: 14%"></div>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Pregunta Dinámica -->
+            <div id="question-card" class="bg-velvet/95 border border-gold/25 rounded-3xl p-6 sm:p-10 shadow-2xl animate-fadeIn">
+                <!-- El contenido de cada pregunta se inyecta aquí vía JS -->
+                <div id="question-content"></div>
+
+                <!-- Botones de navegación -->
+                <div class="mt-8 pt-6 border-t border-slate-800/80 flex items-center justify-between gap-4">
+                    <button id="prev-btn" onclick="prevStep()" class="px-5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors cursor-pointer">
+                        ← Anterior
+                    </button>
+                    <button id="next-btn" onclick="nextStep()" class="px-7 py-3 rounded-xl text-sm sm:text-base font-bold text-obsidian bg-gradient-to-r from-goldLight to-gold hover:brightness-110 shadow-md shadow-gold/20 transition-all cursor-pointer flex items-center gap-2">
+                        <span id="next-btn-text">Siguiente</span>
+                        <span>➔</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PANTALLA DE RESULTADO: CERTIFICADO OFICIAL -->
+        <section id="result-screen" class="hidden w-full max-w-3xl animate-fadeIn">
+            
+            <!-- Diploma / Pase VIP -->
+            <div id="certificate-area" class="diploma-border rounded-2xl p-6 sm:p-10 text-slate-100 relative overflow-hidden">
+                
+                <!-- Encabezado del Certificado -->
+                <div class="text-center border-b border-gold/30 pb-6 mb-6">
+                    <div class="flex justify-center items-center gap-3 text-gold text-xs sm:text-sm tracking-[0.25em] uppercase font-semibold mb-2 print-text-gold">
+                        <span>✦</span>
+                        <span>Documento Póstumo Vinculante</span>
+                        <span>✦</span>
+                    </div>
+                    <h2 class="font-gothic text-2xl sm:text-4xl font-black text-goldLight print-text-dark">
+                        Certificado de Última Voluntad
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1 print-text-dark">
+                        Expedido en pleno uso de mis facultades mentales (y con ganas de fiesta)
+                    </p>
+                </div>
+
+                <!-- Identidad del Protagonista -->
+                <div class="text-center mb-8">
+                    <span class="text-xs uppercase tracking-widest text-purple-300 print-text-gold block mb-1">En memoria y celebración de:</span>
+                    <h3 id="res-name" class="text-2xl sm:text-3xl font-bold text-white print-text-dark">Nombre del Protagonista</h3>
+                    <p id="res-nickname" class="inline-block mt-2 px-4 py-1 rounded-full bg-gold/15 border border-gold/40 text-goldLight text-sm font-medium italic print-card-bg">
+                        "El alma de la fiesta"
+                    </p>
+                </div>
+
+                <!-- Grid con las elecciones -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <!-- Tipo de Evento -->
+                    <div class="bg-obsidian/70 border border-slate-800 rounded-xl p-4 print-card-bg">
+                        <div class="text-xs text-gold uppercase tracking-wider font-semibold mb-1 print-text-gold">🎪 Modalidad del Evento</div>
+                        <div id="res-event" class="text-sm sm:text-base font-medium text-slate-100 print-text-dark"></div>
+                    </div>
+
+                    <!-- Código de Vestimenta -->
+                    <div class="bg-obsidian/70 border border-slate-800 rounded-xl p-4 print-card-bg">
+                        <div class="text-xs text-gold uppercase tracking-wider font-semibold mb-1 print-text-gold">🕶️ Dress Code Obligatorio</div>
+                        <div id="res-dress" class="text-sm sm:text-base font-medium text-slate-100 print-text-dark"></div>
+                    </div>
+
+                    <!-- Banda Sonora -->
+                    <div class="bg-obsidian/70 border border-slate-800 rounded-xl p-4 print-card-bg">
+                        <div class="text-xs text-gold uppercase tracking-wider font-semibold mb-1 print-text-gold">🎵 Himno de Despedida</div>
+                        <div id="res-music" class="text-sm sm:text-base font-medium text-slate-100 print-text-dark"></div>
+                    </div>
+
+                    <!-- Legado Digital -->
+                    <div class="bg-obsidian/70 border border-slate-800 rounded-xl p-4 print-card-bg">
+                        <div class="text-xs text-gold uppercase tracking-wider font-semibold mb-1 print-text-gold">💻 Protocolo Digital</div>
+                        <div id="res-digital" class="text-sm sm:text-base font-medium text-slate-100 print-text-dark"></div>
+                    </div>
+                </div>
+
+                <!-- Nivel de Llanto -->
+                <div class="bg-obsidian/70 border border-slate-800 rounded-xl p-4 mb-6 print-card-bg">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs text-gold uppercase tracking-wider font-semibold print-text-gold">😭 Índice de Dramatismo Exigido</span>
+                        <span id="res-drama-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 print-text-dark">Nivel 5/10</span>
+                    </div>
+                    <p id="res-drama-desc" class="text-sm text-slate-200 print-text-dark"></p>
+                </div>
+
+                <!-- Epitafio / Últimas Palabras -->
+                <div class="bg-gradient-to-r from-gold/10 via-purple-900/20 to-gold/10 border border-gold/30 rounded-xl p-5 text-center mb-6 print-card-bg">
+                    <div class="text-xs text-gold uppercase tracking-widest font-semibold mb-2 print-text-gold">🪦 Epitafio Oficial</div>
+                    <blockquote id="res-epitaph" class="font-gothic text-base sm:text-lg text-goldLight italic print-text-dark">
+                        "Aquí yace alguien que por fin dejó de pagar impuestos."
+                    </blockquote>
+                </div>
+
+                <!-- Pie del certificado con Sello Animado -->
+                <div class="flex flex-col sm:flex-row items-center justify-between pt-4 border-t border-gold/20 gap-4">
+                    <div class="text-xs text-slate-400 text-center sm:text-left print-text-dark">
+                        <p>Folio VIP: <span id="res-folio" class="font-mono text-gold print-text-gold">#RIP-2026-884</span></p>
+                        <p>Fecha de registro: <span id="res-date"></span></p>
+                    </div>
+
+                    <!-- Sello Oficial Animado -->
+                    <div class="animate-stamp select-none">
+                        <div class="w-28 h-28 rounded-full border-4 border-double border-crimson flex flex-col items-center justify-center text-center p-2 text-crimson bg-crimson/5 shadow-inner">
+                            <span class="text-[10px] font-black uppercase tracking-widest leading-tight">APROBADO</span>
+                            <span class="text-lg my-0.5">💀🥂</span>
+                            <span class="text-[9px] font-bold uppercase tracking-wider leading-tight">PASE VIP<br>MÁS ALLÁ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de Acción (Ocultos al imprimir) -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 no-print">
+                <button onclick="copySummary()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-velvet hover:bg-slate-800 border border-gold/40 text-goldLight font-semibold text-sm transition-all cursor-pointer">
+                    <span>📋</span>
+                    <span>Copiar resumen</span>
+                </button>
+
+                <button onclick="window.print()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-goldLight to-gold text-obsidian font-bold text-sm shadow-lg shadow-gold/20 hover:brightness-110 transition-all cursor-pointer">
+                    <span>🖨️</span>
+                    <span>Imprimir / Guardar PDF</span>
+                </button>
+
+                <button onclick="resetApp()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-transparent hover:bg-slate-800/60 border border-slate-700 text-slate-300 font-medium text-sm transition-all cursor-pointer">
+                    <span>🔄</span>
+                    <span>Volver a empezar</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página discreto estilo GitHub -->
+    <footer class="w-full py-5 px-4 text-center text-xs text-slate-500 no-print">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-velvet/60 border border-slate-800/80">
+            <!-- Icono SVG de GitHub -->
+            <svg class="w-4 h-4 fill-current text-slate-400" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+            </svg>
+            <span>Hecho con humor para GitHub Pages • La Última Voluntad</span>
+        </div>
+    </footer>
+
+    <!-- LÓGICA DE LA APLICACIÓN -->
+    <script>
+        // Banco de epitafios ingeniosos para el botón aleatorio
+        const funnyEpitaphs = [
+            "Les dije que no me encontraba muy bien.",
+            "Por fin encontré un lugar donde no me llegan correos del trabajo.",
+            "Si estás leyendo esto, ya puedes borrar mi historial del navegador.",
+            "Aquí yace alguien que siempre decía 'el lunes empiezo la dieta'.",
+            "Me fui antes de que subieran otra vez la suscripción de streaming.",
+            "No lloren por mí, ya me libré de las reuniones que pudieron ser un email.",
+            "Volveré en forma de Wi-Fi lento para los que me caían mal.",
+            "Gracias por venir. Sí, había barra libre, pero ya se la acabó mi primo.",
+            "Descanso en paz, aunque sigo esperando que me devuelvan ese tupper.",
+            "Game Over. Insertar moneda para continuar (no aceptaré monedas de céntimo)."
+        ];
+
+        // Estado global de respuestas del usuario
+        let currentStep = 0;
+        const formData = {
+            name: '',
+            nickname: '',
+            eventType: 'Fiesta ibicenca con barra libre y DJ hasta el amanecer 🍹🎶',
+            dressCode: 'Riguroso negro con gafas de sol misteriosas (estilo mafia chic) 🕶️🖤',
+            musicChoice: 'Highway to Hell - AC/DC 🎸🔥',
+            customMusic: '',
+            digitalFate: 'Formatear y quemar el disco duro inmediatamente con lanzallamas 🔥💻',
+            dramaLevel: 5,
+            epitaph: ''
+        };
+
+        // Descripciones según el nivel de drama (1 al 10)
+        const dramaDescriptions = {
+            1: "Nivel 1/10: Ni una lágrima. Quiero chistes malos, anécdotas vergonzosas y brindis constantes.",
+            2: "Nivel 2/10: Ambiente chill. Un par de suspiros nostálgicos y directo a los canapés.",
+            3: "Nivel 3/10: Sonrisas tristes mirando al horizonte mientras suena música acústica.",
+            4: "Nivel 4/10: Se permite una lagrimita discreta detrás de las gafas de sol.",
+            5: "Nivel 5/10: Equilibrio perfecto: mitad velorio elegante, mitad reencuentro de amigos.",
+            6: "Nivel 6/10: Pañuelos de seda repartidos en la entrada y discursos emotivos.",
+            7: "Nivel 7/10: Llanto sincronizado cada vez que suene mi canción favorita.",
+            8: "Nivel 8/10: Escenas de telenovela: gente abrazándose bajo la lluvia artificial.",
+            9: "Nivel 9/10: Desmayos teatrales frente al ataúd y violines tocando sin parar.",
+            10: "Nivel 10/10: ¡Plañideras profesionales contratadas! Gritos al cielo y drama nivel Óscar."
+        };
+
+        // Definición de los 7 pasos del cuestionario
+        const steps = [
+            {
+                id: 'identity',
+                emoji: '🪪✨',
+                title: '¿A quién vamos a homenajear?',
+                subtitle: 'Necesitamos tu nombre y tu apodo más épico para el cartel luminoso de bienvenida.',
+                render: () => `
+                    <div class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-goldLight mb-2">Tu nombre completo (o artístico)</label>
+                            <input type="text" id="input-name" value="${escapeHtml(formData.name)}" placeholder="Ej. Alejandro Magno de los Ríos" 
+                                class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-slate-700 focus:border-gold focus:ring-1 focus:ring-gold text-white placeholder-slate-500 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-goldLight mb-2">Apodo épico para la lápida / pase VIP</label>
+                            <input type="text" id="input-nickname" value="${escapeHtml(formData.nickname)}" placeholder="Ej. El Rey de las Croquetas / La Leyenda" 
+                                class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-slate-700 focus:border-gold focus:ring-1 focus:ring-gold text-white placeholder-slate-500 outline-none transition-all">
+                        </div>
+                    </div>
+                `,
+                validate: () => {
+                    const nameVal = document.getElementById('input-name').value.trim();
+                    const nickVal = document.getElementById('input-nickname').value.trim();
+                    if (!nameVal) {
+                        showToast('¡Ey! Pon al menos tu nombre para saber de quién es la fiesta.', '⚠️');
+                        return false;
+                    }
+                    formData.name = nameVal;
+                    formData.nickname = nickVal || 'Leyenda Indiscutible';
+                    return true;
+                }
+            },
+            {
+                id: 'eventType',
+                emoji: '🎪🥂',
+                title: '¿Qué estilo tendrá tu despedida?',
+                subtitle: 'Olvida los salones aburridos con café aguado. Elige la temática oficial.',
+                render: () => {
+                    const options = [
+                        { label: 'Funeral dramático bajo la lluvia con violines y paraguas negros 🎻🌧️', desc: 'Clásico cinematográfico. Ideal si tienes secretos oscuros.' },
+                        { label: 'Fiesta ibicenca con barra libre y DJ hasta el amanecer 🍹🎶', desc: 'Si me voy, que sea con buena música y cócteles decentes.' },
+                        { label: 'Cremación exprés y a otra cosa (sin rodeos) 🔥⚡', desc: 'Práctico, rápido y directo al aperitivo en el bar de enfrente.' },
+                        { label: 'Criogenización en cápsula futurista por si acaso 🧊🚀', desc: 'Despiértenme cuando inventen la cura contra los lunes.' }
+                    ];
+                    return renderRadioOptions('eventType', options);
+                },
+                validate: () => true
+            },
+            {
+                id: 'dressCode',
+                emoji: '🕶️👗',
+                title: 'Código de vestimenta obligatorio',
+                subtitle: 'Quien no cumpla el dress code se queda fuera con el guardia de seguridad.',
+                render: () => {
+                    const options = [
+                        { label: 'Riguroso negro con gafas de sol misteriosas (estilo mafia chic) 🕶️🖤', desc: 'Elegancia absoluta. Todos parecerán agentes secretos.' },
+                        { label: 'Todo de blanco como secta chic de lujo 🕊️✨', desc: 'Luminoso, fotogénico y cero deprimente.' },
+                        { label: 'Disfraz de superhéroe, villano o personaje histórico 🦸‍♂️🎭', desc: 'Quiero ver a mi tía vestida de Batman llorando.' },
+                        { label: 'Camisetas hawaianas, chanclas y collares de flores 🌺🩳', desc: 'Prohibido ir de traje. Modo vacaciones eternas.' }
+                    ];
+                    return renderRadioOptions('dressCode', options);
+                },
+                validate: () => true
+            },
+            {
+                id: 'music',
+                emoji: '🎵🔊',
+                title: 'Banda sonora de tu entrada triunfal',
+                subtitle: 'La canción que sonará a todo volumen en el momento cumbre.',
+                render: () => {
+                    const songs = [
+                        'Highway to Hell - AC/DC 🎸🔥',
+                        'Staying Alive - Bee Gees 🕺🪩',
+                        'La Macarena - Los del Río 💃🙌',
+                        'Marcha Imperial de Star Wars ⚔️🌌',
+                        'My Way - Frank Sinatra 🎩🥃',
+                        'Otra canción personalizada ✍️'
+                    ];
+                    const isCustom = formData.musicChoice === 'Otra canción personalizada ✍️';
+                    return `
+                        <div class="space-y-3">
+                            ${songs.map(song => `
+                                <label class="flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-all ${formData.musicChoice === song ? 'bg-gold/15 border-gold text-white' : 'bg-obsidian/70 border-slate-800 text-slate-300 hover:border-slate-600'}">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="musicRadio" value="${song}" ${formData.musicChoice === song ? 'checked' : ''} 
+                                            onchange="handleMusicChange(this.value)" class="accent-gold w-4 h-4">
+                                        <span class="font-medium text-sm sm:text-base">${song}</span>
+                                    </div>
+                                </label>
+                            `).join('')}
+                            
+                            <div id="custom-music-box" class="${isCustom ? 'block' : 'hidden'} pt-2 animate-fadeIn">
+                                <input type="text" id="input-custom-music" value="${escapeHtml(formData.customMusic)}" 
+                                    placeholder="Escribe el título y artista de tu temazo..."
+                                    class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/60 text-white placeholder-slate-500 outline-none">
+                            </div>
+                        </div>
+                    `;
+                },
+                validate: () => {
+                    if (formData.musicChoice === 'Otra canción personalizada ✍️') {
+                        const customVal = document.getElementById('input-custom-music').value.trim();
+                        if (!customVal) {
+                            showToast('Escribe qué canción quieres que suene, ¡no nos dejes en silencio!', '🎵');
+                            return false;
+                        }
+                        formData.customMusic = customVal;
+                    }
+                    return true;
+                }
+            },
+            {
+                id: 'digitalFate',
+                emoji: '💻🔐',
+                title: 'Destino de tu historial y redes sociales',
+                subtitle: 'Tu legado digital está en juego. Elige tu protocolo de seguridad.',
+                render: () => {
+                    const options = [
+                        { label: 'Formatear y quemar el disco duro inmediatamente con lanzallamas 🔥💻', desc: 'Nadie nunca sabrá qué buscabas a las 3 de la mañana.' },
+                        { label: 'Publicar un tweet programado diciendo: "Ya sé la verdad" 👽📡', desc: 'Dejarás a todo internet teorizando durante décadas.' },
+                        { label: 'Dejar mi cuenta de Netflix y Spotify a mi sobrino favorito 🎬🎧', desc: 'Herencia de alto valor sentimental (con el perfil intacto).' },
+                        { label: 'Convertir mi Instagram en una cuenta de memes póstumos 🤖😂', desc: 'Seguiré generando interacción desde el más allá.' }
+                    ];
+                    return renderRadioOptions('digitalFate', options);
+                },
+                validate: () => true
+            },
+            {
+                id: 'epitaph',
+                emoji: '🪦✍️',
+                title: 'Tus últimas palabras / Epitafio',
+                subtitle: 'La frase inmortal que quedará grabada para la posteridad.',
+                render: () => `
+                    <div class="space-y-4">
+                        <textarea id="input-epitaph" rows="3" placeholder="Escribe aquí tu frase célebre o usa el botón mágico..."
+                            class="w-full p-4 rounded-xl bg-obsidian border border-slate-700 focus:border-gold focus:ring-1 focus:ring-gold text-white placeholder-slate-500 outline-none transition-all resize-none">${escapeHtml(formData.epitaph)}</textarea>
+                        
+                        <div class="flex justify-end">
+                            <button type="button" onclick="generateRandomEpitaph()" 
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/35 border border-purple-500/40 text-purple-200 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                                <span>🎲</span>
+                                <span>Generar epitafio gracioso aleatorio</span>
+                            </button>
+                        </div>
+                    </div>
+                `,
+                validate: () => {
+                    const epVal = document.getElementById('input-epitaph').value.trim();
+                    if (!epVal) {
+                        // Si lo deja vacío, le asignamos uno automático simpático
+                        formData.epitaph = funnyEpitaphs[0];
+                    } else {
+                        formData.epitaph = epVal;
+                    }
+                    return true;
+                }
+            },
+            {
+                id: 'dramaLevel',
+                emoji: '😭🎭',
+                title: 'Nivel de llanto y dramatismo exigido',
+                subtitle: 'Desliza para calibrar cuánto tienen que sufrir los invitados.',
+                render: () => `
+                    <div class="py-4 space-y-6">
+                        <div class="flex justify-between items-end">
+                            <span class="text-xs sm:text-sm text-emerald-400 font-semibold">1 • Ni una lágrima, a brindar 🥂</span>
+                            <span id="drama-value-display" class="text-3xl sm:text-4xl font-black text-gold font-gothic">${formData.dramaLevel}/10</span>
+                            <span class="text-xs sm:text-sm text-rose-400 font-semibold text-right">10 • Plañideras VIP 😭</span>
+                        </div>
+
+                        <input type="range" id="input-drama" min="1" max="10" value="${formData.dramaLevel}" 
+                            oninput="updateDramaSlider(this.value)" class="w-full">
+
+                        <div class="p-4 rounded-2xl bg-obsidian/90 border border-gold/30 text-center">
+                            <p id="drama-description-text" class="text-sm sm:text-base text-goldLight font-medium">
+                                ${dramaDescriptions[formData.dramaLevel]}
+                            </p>
+                        </div>
+                    </div>
+                `,
+                validate: () => true
+            }
+        ];
+
+        // Función auxiliar para renderizar opciones tipo tarjeta seleccionable
+        function renderRadioOptions(fieldKey, options) {
+            return `
+                <div class="space-y-3">
+                    ${options.map(opt => {
+                        const isSelected = formData[fieldKey] === opt.label;
+                        return `
+                            <div onclick="selectOption('${fieldKey}', '${escapeQuotes(opt.label)}')" 
+                                class="p-4 rounded-2xl border cursor-pointer transition-all duration-200 ${isSelected ? 'bg-gold/15 border-gold shadow-md shadow-gold/10' : 'bg-obsidian/70 border-slate-800 hover:border-slate-600'}">
+                                <div class="flex items-start gap-3">
+                                    <div class="mt-1 w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${isSelected ? 'border-gold' : 'border-slate-600'}">
+                                        ${isSelected ? '<div class="w-2.5 h-2.5 rounded-full bg-gold"></div>' : ''}
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm sm:text-base ${isSelected ? 'text-goldLight' : 'text-slate-200'}">${opt.label}</div>
+                                        <div class="text-xs text-slate-400 mt-1">${opt.desc}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // Seleccionar opción en tarjetas radio
+        function selectOption(key, value) {
+            formData[key] = value;
+            renderStep();
+        }
+
+        // Manejar cambio en selector de música
+        function handleMusicChange(val) {
+            formData.musicChoice = val;
+            renderStep();
+            if (val === 'Otra canción personalizada ✍️') {
+                setTimeout(() => {
+                    const input = document.getElementById('input-custom-music');
+                    if (input) input.focus();
+                }, 50);
+            }
+        }
+
+        // Generar epitafio aleatorio sin repetir el actual
+        function generateRandomEpitaph() {
+            const textarea = document.getElementById('input-epitaph');
+            let randomPhrase;
+            do {
+                randomPhrase = funnyEpitaphs[Math.floor(Math.random() * funnyEpitaphs.length)];
+            } while (randomPhrase === textarea.value && funnyEpitaphs.length > 1);
+            
+            textarea.value = randomPhrase;
+            formData.epitaph = randomPhrase;
+            showToast('¡Epitafio digno de mármol generado!', '🪦');
+        }
+
+        // Actualizar visualmente el slider de dramatismo
+        function updateDramaSlider(val) {
+            formData.dramaLevel = parseInt(val, 10);
+            document.getElementById('drama-value-display').textContent = `${val}/10`;
+            document.getElementById('drama-description-text').textContent = dramaDescriptions[val];
+        }
+
+        // Iniciar cuestionario
+        function startQuiz() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            currentStep = 0;
+            renderStep();
+        }
+
+        // Renderizar el paso actual
+        function renderStep() {
+            const step = steps[currentStep];
+            const total = steps.length;
+            const percent = Math.round(((currentStep + 1) / total) * 100);
+
+            document.getElementById('step-indicator').textContent = `Paso ${currentStep + 1} de ${total}`;
+            document.getElementById('progress-percent').textContent = `${percent}% completado`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            // Botón anterior
+            const prevBtn = document.getElementById('prev-btn');
+            prevBtn.style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+
+            // Botón siguiente / finalizar
+            const nextBtnText = document.getElementById('next-btn-text');
+            nextBtnText.textContent = currentStep === total - 1 ? 'Generar mi Certificado VIP' : 'Siguiente';
+
+            // Re-animar tarjeta
+            const card = document.getElementById('question-card');
+            card.classList.remove('animate-fadeIn');
+            void card.offsetWidth; // trigger reflow
+            card.classList.add('animate-fadeIn');
+
+            // Inyectar HTML de la pregunta
+            document.getElementById('question-content').innerHTML = `
+                <div class="mb-6">
+                    <div class="text-3xl sm:text-4xl mb-3">${step.emoji}</div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white mb-1.5">${step.title}</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">${step.subtitle}</p>
+                </div>
+                ${step.render()}
+            `;
+        }
+
+        // Avanzar paso
+        function nextStep() {
+            const step = steps[currentStep];
+            if (!step.validate()) return;
+
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                renderStep();
+            } else {
+                showCertificate();
+            }
+        }
+
+        // Retroceder paso
+        function prevStep() {
+            if (currentStep > 0) {
+                // Guardar estado si estamos en texto antes de volver
+                if (steps[currentStep].id === 'identity') {
+                    formData.name = document.getElementById('input-name').value.trim();
+                    formData.nickname = document.getElementById('input-nickname').value.trim();
+                } else if (steps[currentStep].id === 'epitaph') {
+                    formData.epitaph = document.getElementById('input-epitaph').value.trim();
+                }
+                currentStep--;
+                renderStep();
+            }
+        }
+
+        // Mostrar pantalla final con el certificado
+        function showCertificate() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            // Rellenar datos en el diploma
+            document.getElementById('res-name').textContent = formData.name;
+            document.getElementById('res-nickname').textContent = `"${formData.nickname}"`;
+            document.getElementById('res-event').textContent = formData.eventType;
+            document.getElementById('res-dress').textContent = formData.dressCode;
+            
+            const finalSong = formData.musicChoice === 'Otra canción personalizada ✍️' 
+                ? `${formData.customMusic} 🎶` 
+                : formData.musicChoice;
+            document.getElementById('res-music').textContent = finalSong;
+            
+            document.getElementById('res-digital').textContent = formData.digitalFate;
+            document.getElementById('res-drama-badge').textContent = `Nivel ${formData.dramaLevel}/10`;
+            document.getElementById('res-drama-desc').textContent = dramaDescriptions[formData.dramaLevel];
+            document.getElementById('res-epitaph').textContent = `"${formData.epitaph}"`;
+
+            // Folio aleatorio y fecha actual
+            const randomNum = Math.floor(100 + Math.random() * 900);
+            document.getElementById('res-folio').textContent = `#VIP-${new Date().getFullYear()}-${randomNum}`;
+            
+            const today = new Date().toLocaleDateString('es-ES', {
+                day: 'numeric', month: 'long', year: 'numeric'
+            });
+            document.getElementById('res-date').textContent = today;
+        }
+
+        // Copiar resumen al portapapeles (usando método compatible con iframes y navegadores)
+        function copySummary() {
+            const finalSong = formData.musicChoice === 'Otra canción personalizada ✍️' 
+                ? formData.customMusic 
+                : formData.musicChoice;
+
+            const summaryText = `📜 MI ÚLTIMA VOLUNTAD: FIESTA DE DESPEDIDA VIP 🥂⚰️\n\n` +
+                `👤 Protagonista: ${formData.name} ("${formData.nickname}")\n` +
+                `🎪 Evento: ${formData.eventType}\n` +
+                `🕶️ Dress Code: ${formData.dressCode}\n` +
+                `🎵 Himno oficial: ${finalSong}\n` +
+                `💻 Protocolo Digital: ${formData.digitalFate}\n` +
+                `😭 Dramatismo exigido: ${formData.dramaLevel}/10\n` +
+                `🪦 Epitafio: "${formData.epitaph}"\n\n` +
+                `✨ Ya está dicho. ¡No digan que no avisé!`;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = summaryText;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast('¡Resumen copiado! Pégalo en el grupo familiar.', '📋');
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente.', '❌');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Reiniciar toda la aplicación
+        function resetApp() {
+            currentStep = 0;
+            formData.name = '';
+            formData.nickname = '';
+            formData.epitaph = '';
+            formData.dramaLevel = 5;
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+        }
+
+        // Utilidad de notificación Toast
+        let toastTimeout;
+        function showToast(message, icon = '✨') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 3200);
+        }
+
+        // Utilidades para escapar HTML/comillas
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+        function escapeQuotes(text) {
+            return text.replace(/'/g, "\\'");
+        }
+    </script>
+</body>
+</html>
